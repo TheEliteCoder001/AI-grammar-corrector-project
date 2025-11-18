@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Welcome to AI Grammer Corrector App</h1>
+    </header>
+    <hr>
+    <% if (error && error.length > 0) { %>
+        <p style="color:red;"><%= error %></p>
+    <% } %>
+    <main>
+        <h2>Input text</h2>
+        <p>Enter your text below and let our AI analyse and improve it.</p>
+        <form action="/correct" method="POST">
+            <div>
+                <textarea class="form-control" name="text" id="text" placeholder="Enter text here" rows="5"><%= originalText || '' %></textarea>
+            </div>
+            <button type="submit">Enhance with AI</button>
+        </form>
+
+        <h2>AI corrected Output</h2>
+            <p>View your grammertically improved text below</p>
+            <%if(corrected && corrected.length > 0) { %>
+                <%= corrected %>
+            <% }else { %> 
+                <p>Please enter some text to correct</p>
+                <% } %>
+    </main>
+    <footer></footer>
+</body>
+</html>
